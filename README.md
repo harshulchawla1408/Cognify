@@ -48,6 +48,7 @@ Cognify/
 ### 1. Clone the repository
 git clone https://github.com/harshulchawla1408/Cognify
 cd cognify
+
 2. Backend Setup (FastAPI)
 cd backend
 python -m venv venv
