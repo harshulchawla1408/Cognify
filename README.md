@@ -49,7 +49,7 @@ Cognify/
 git clone https://github.com/harshulchawla1408/Cognify
 cd cognify
 
-2. Backend Setup (FastAPI)
+### 2. Backend Setup (FastAPI)
 cd backend
 python -m venv venv
 venv\Scripts\activate    # (Windows)
@@ -60,7 +60,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 Backend will be available at:
 👉 http://localhost:8000
 
-3. Frontend Setup (React)
+### 3. Frontend Setup (React)
 cd frontend
 npm install
 npm start
@@ -69,7 +69,7 @@ Frontend will be available at:
 
 ---
 
-## Environment Variables
+## 🌱 Environment Variables
 
 To run this project, you will need to add the following environment variables to your .env file
 
@@ -78,6 +78,6 @@ GEMINI_API_KEY=AIzaSyAGnTBcKxaOdK2KPFnyAinUkj8YcLGnJoM
 
 ---
 
-## Feedback
+## ✨ Feedback
 
 If you have any feedback, please reach out to us at harshulchawla1408@gmail.com
