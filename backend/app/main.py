@@ -1,31 +1,22 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import workflow, documents
+from .config import settings
+from .routers import documents, workflow
 
-app = FastAPI(title="AI Workflow Backend 🚀")
-
-# ----------------------
-# CORS Settings
-# ----------------------
-origins = [
-    "http://localhost:3000",  # React dev server
-    "http://127.0.0.1:3000",
-]
+app = FastAPI(title="Cognify Backend", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,          # list of allowed origins
+    allow_origins=settings.CORS_ALLOW_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],            # allow all methods (GET, POST, etc.)
-    allow_headers=["*"],            # allow all headers
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
-# ----------------------
-# Routers
-# ----------------------
-app.include_router(workflow.router, prefix="/workflow", tags=["Workflow"])
-app.include_router(documents.router, prefix="/documents", tags=["Documents"])
+app.include_router(documents.router, prefix="/api/documents", tags=["documents"]) 
+app.include_router(workflow.router, prefix="/api/workflow", tags=["workflow"]) 
 
-@app.get("/")
-def home():
-    return {"message": "Backend is running successfully ✅"}
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok"}

@@ -1,33 +1,37 @@
-from fastapi import APIRouter, UploadFile, File, Depends
-from sqlalchemy.orm import Session
-from app.database import SessionLocal
-from app.models.db_models import Document, Base, engine
-from app.services.pdf_utils import extract_text_from_pdf
-from app.services.embeddings import store_embeddings
+from fastapi import APIRouter, UploadFile, File, HTTPException, Form
+from typing import List
+
+from ..services.pdf_utils import extract_text_from_pdf_bytes
+from ..services.embeddings import ChromaVectorStore, embed_texts
 
 router = APIRouter()
 
-Base.metadata.create_all(bind=engine)
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 @router.post("/upload")
-async def upload_doc(file: UploadFile = File(...), db: Session = Depends(get_db)):
-    file_bytes = await file.read()
-    text = extract_text_from_pdf(file_bytes)
+async def upload_document(
+    file: UploadFile = File(...),
+    embeddings_provider: str = Form(default="gemini"),
+):
+    content = await file.read()
+    if file.content_type != "application/pdf":
+        raise HTTPException(status_code=400, detail="Only PDF files are supported")
 
-    # Save metadata in DB
-    doc = Document(filename=file.filename, metadata=f"Length: {len(text)} chars")
-    db.add(doc)
-    db.commit()
-    db.refresh(doc)
+    text = extract_text_from_pdf_bytes(content)
 
-    # Store embeddings in Chroma
-    store_embeddings(str(doc.id), text)
+    # Split text into chunks (simple split by paragraphs for demo)
+    paragraphs = [p.strip() for p in text.split("\n") if p.strip()]
+    ids = [f"{file.filename}-{i}" for i in range(len(paragraphs))]
 
-    return {"doc_id": doc.id, "filename": file.filename, "preview": text[:300]}
+    vectors = embed_texts(paragraphs, provider=embeddings_provider)
+
+    store = ChromaVectorStore()
+    store.add_texts(ids=ids, texts=paragraphs, metadatas=[{"filename": file.filename}] * len(ids), embeddings=vectors)
+
+    return {"filename": file.filename, "chunks": len(paragraphs)}
+
+
+@router.get("/search")
+def search_documents(q: str, top_k: int = 4, provider: str = "gemini"):
+    store = ChromaVectorStore()
+    results = store.similarity_search(query=q, n_results=top_k, embeddings_provider=provider)
+    return {"results": results}

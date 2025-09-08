@@ -7,12 +7,12 @@ const API = axios.create({
 export const uploadDocument = (file) => {
   const formData = new FormData();
   formData.append("file", file);
-  return API.post("/documents/upload", formData, {
+  return API.post("/api/documents/upload", formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
 };
 
 export const runWorkflow = (query, useKB) =>
-  API.post("/workflow/run", null, {
+  API.get("/api/workflow/run", {
     params: { query, use_kb: useKB },
   });
