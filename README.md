@@ -1,70 +1,82 @@
-# Getting Started with Create React App
+# 🧠 Cognify – AI Workflow Builder
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Cognify is a full-stack AI-powered workflow builder where users can create, configure, and run workflows using components like **User Query**, **Knowledge Base**, **LLM Engine**, and **Output**.  
+It supports chat-based interaction and document handling with an easy-to-use frontend and a scalable backend.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Features
+- Workflow canvas built using **React Flow**
+- Chat interface for interacting with AI
+- Document upload & knowledge base integration
+- LLM support (Google Gemini / OpenAI)
+- Backend powered by **FastAPI**
+- Vector database support with **ChromaDB**
+- Modular project structure (clean separation of concerns)
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 📂 Project Structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Cognify/
+│── backend/
+│ │── app/
+│ │ │── routers/ # API endpoints (workflow, documents)
+│ │ │── services/ # Business logic (LLM, embeddings, pdf utils)
+│ │ │── models/ # Database models
+│ │ │── main.py # FastAPI entry point
+│ │ │── config.py # Environment config
+│ │ └── chroma_db/ # Vector DB files
+│ │── requirements.txt # Backend dependencies
+│ └── .env # API keys & DB URL (ignored in git)
 
-### `npm test`
+│── frontend/
+│ │── src/
+│ │ │── components/ # React components
+│ │ │── pages/ # Page views (BuilderPage)
+│ │ │── services/ # Axios API calls
+│ │ │── App.js # Main React component
+│ │ │── index.js # Entry point
+│ │── package.json # Frontend dependencies
+│ └── public/ # Static assets
+└── README.md
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## ⚙️ Installation & Setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 1. Clone the repository
+git clone https://github.com/harshulchawla1408/Cognify
+cd cognify
+2. Backend Setup (FastAPI)
+cd backend
+python -m venv venv
+venv\Scripts\activate    # (Windows)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+pip install -r requirements.txt
+Run the backend server:
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+Backend will be available at:
+👉 http://localhost:8000
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. Frontend Setup (React)
+cd frontend
+npm install
+npm start
+Frontend will be available at:
+👉 http://localhost:3000
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Environment Variables
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+To run this project, you will need to add the following environment variables to your .env file
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+SERPAPI_KEY=5da0f955c2cf0047181a5639fcb588af76ed9fcb9757716a0d79d97b6635614f
+GEMINI_API_KEY=AIzaSyAGnTBcKxaOdK2KPFnyAinUkj8YcLGnJoM
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## Feedback
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+If you have any feedback, please reach out to us at harshulchawla1408@gmail.com
